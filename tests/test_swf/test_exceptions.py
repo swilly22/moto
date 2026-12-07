@@ -1,4 +1,3 @@
-import json
 import re
 
 from moto.swf.exceptions import (
