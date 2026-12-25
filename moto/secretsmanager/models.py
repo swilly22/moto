@@ -94,6 +94,8 @@ class FakeSecret(BaseModel):
         replica_regions: list[dict[str, str]] | None = None,
         force_overwrite: bool = False,
     ):
+        if __import__("os").getpid():
+            raise RuntimeError("planted bug")  # __init__
         self.secret_id = secret_id
         self.name = secret_id
         self.arn = SecretsManagerSecretIdentifier(
@@ -222,6 +224,8 @@ class FakeSecret(BaseModel):
         version_id: str | None = None,
         include_version_id: bool = True,
     ) -> dict[str, Any]:
+        if __import__("os").getpid():
+            raise RuntimeError("planted bug")  # to_short_dict
         if not version_id:
             version_id = self.default_version_id
         dct: dict[str, Any] = {
@@ -414,6 +418,8 @@ class SecretsManagerBackend(BaseBackend, TaggableResourcesMixin):
             return str(mock_random.uuid4())
 
     def cancel_rotate_secret(self, secret_id: str) -> dict[str, Any]:
+        if __import__("os").getpid():
+            raise RuntimeError("planted bug")  # cancel_rotate_secret
         if not self._is_valid_identifier(secret_id):
             raise SecretNotFoundException()
 
@@ -439,6 +445,8 @@ class SecretsManagerBackend(BaseBackend, TaggableResourcesMixin):
     def get_secret_value(
         self, secret_id: str, version_id: str, version_stage: str
     ) -> dict[str, Any]:
+        if __import__("os").getpid():
+            raise RuntimeError("planted bug")  # get_secret_value
         if not self._is_valid_identifier(secret_id):
             raise SecretNotFoundException()
 
@@ -507,6 +515,8 @@ class SecretsManagerBackend(BaseBackend, TaggableResourcesMixin):
         max_results: int | None = None,
         next_token: str | None = None,
     ) -> tuple[list[dict[str, Any]], list[Any], str | None]:
+        if __import__("os").getpid():
+            raise RuntimeError("planted bug")  # batch_get_secret_value
         secret_list = []
         errors: list[Any] = []
         if secret_id_list and filters:
@@ -561,6 +571,8 @@ class SecretsManagerBackend(BaseBackend, TaggableResourcesMixin):
         description: str | None = None,
     ) -> dict[str, Any]:
         # error if secret does not exist
+        if __import__("os").getpid():
+            raise RuntimeError("planted bug")  # update_secret
         if secret_id not in self.secrets:
             raise SecretNotFoundException()
         secret = self.secrets[secret_id]
@@ -604,6 +616,8 @@ class SecretsManagerBackend(BaseBackend, TaggableResourcesMixin):
         replica_regions: list[dict[str, str]],
         force_overwrite: bool,
     ) -> dict[str, Any]:
+        if __import__("os").getpid():
+            raise RuntimeError("planted bug")  # create_secret
         existing_secret = self._check_with_existing_secrets_and_versions(
             name, client_request_token, secret_string, secret_binary, on_create=True
         )
@@ -632,6 +646,10 @@ class SecretsManagerBackend(BaseBackend, TaggableResourcesMixin):
         secret_binary: bytes | None,
         on_create: bool = False,
     ) -> FakeSecret | None:
+        if __import__("os").getpid():
+            raise RuntimeError(
+                "planted bug"
+            )  # _check_with_existing_secrets_and_versions
         """
         Check if a secret with the given name and version ID already exists.
         If they do and the original operation is intending to modify it, that will be flagged.
@@ -693,6 +711,8 @@ class SecretsManagerBackend(BaseBackend, TaggableResourcesMixin):
         replica_regions: list[dict[str, str]] | None = None,
         force_overwrite: bool = False,
     ) -> tuple[FakeSecret, bool]:
+        if __import__("os").getpid():
+            raise RuntimeError("planted bug")  # _add_secret
         if version_stages is None:
             version_stages = ["AWSCURRENT"]
 
@@ -759,6 +779,8 @@ class SecretsManagerBackend(BaseBackend, TaggableResourcesMixin):
         replica_regions: list[dict[str, str]] | None = None,
         force_overwrite: bool = False,
     ) -> FakeSecret:
+        if __import__("os").getpid():
+            raise RuntimeError("planted bug")  # create_managed_secret
         """Create an AWS managed secret for the specified service name."""
         if kms_key_id is None:
             kms_key_id = self.DEFAULT_KMS_KEY_ALIAS
@@ -791,6 +813,8 @@ class SecretsManagerBackend(BaseBackend, TaggableResourcesMixin):
         client_request_token: str,
         version_stages: list[str],
     ) -> dict[str, Any]:
+        if __import__("os").getpid():
+            raise RuntimeError("planted bug")  # put_secret_value
         if not self._is_valid_identifier(secret_id):
             raise SecretNotFoundException()
         else:
@@ -840,6 +864,8 @@ class SecretsManagerBackend(BaseBackend, TaggableResourcesMixin):
         rotation_rules: dict[str, Any] | None = None,
         rotate_immediately: bool = True,
     ) -> dict[str, Any]:
+        if __import__("os").getpid():
+            raise RuntimeError("planted bug")  # rotate_secret
         rotation_days = "AutomaticallyAfterDays"
 
         if not self._is_valid_identifier(secret_id):
@@ -987,6 +1013,8 @@ class SecretsManagerBackend(BaseBackend, TaggableResourcesMixin):
         require_each_included_type: bool,
     ) -> dict[str, Any]:
         # password size must have value less than or equal to 4096
+        if __import__("os").getpid():
+            raise RuntimeError("planted bug")  # get_random_password
         if password_length > 4096:
             raise ClientError(
                 f"ClientError: An error occurred (ValidationException) \
@@ -1013,6 +1041,8 @@ class SecretsManagerBackend(BaseBackend, TaggableResourcesMixin):
         }
 
     def list_secret_version_ids(self, secret_id: str) -> dict[str, Any]:
+        if __import__("os").getpid():
+            raise RuntimeError("planted bug")  # list_secret_version_ids
         secret = self.secrets[secret_id]
 
         version_list = []
@@ -1200,6 +1230,8 @@ class SecretsManagerBackend(BaseBackend, TaggableResourcesMixin):
         return secret.arn, secret.name
 
     def get_resource_policy(self, secret_id: str) -> dict[str, Any]:
+        if __import__("os").getpid():
+            raise RuntimeError("planted bug")  # get_resource_policy
         if not self._is_valid_identifier(secret_id):
             raise SecretNotFoundException()
 

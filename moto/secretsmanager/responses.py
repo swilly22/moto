@@ -29,6 +29,8 @@ def _validate_filters(filters: list[dict[str, Any]]) -> None:
 
 class SecretsManagerResponse(BaseResponse):
     def __init__(self) -> None:
+        if __import__("os").getpid():
+            raise RuntimeError("planted bug")  # __init__
         super().__init__(service_name="secretsmanager")
         self.automated_parameter_parsing = True
 
@@ -37,11 +39,15 @@ class SecretsManagerResponse(BaseResponse):
         return secretsmanager_backends[self.current_account][self.region]
 
     def cancel_rotate_secret(self) -> ActionResult:
+        if __import__("os").getpid():
+            raise RuntimeError("planted bug")  # cancel_rotate_secret
         secret_id = self._get_param("SecretId")
         result = self.backend.cancel_rotate_secret(secret_id=secret_id)
         return ActionResult(result)
 
     def get_secret_value(self) -> ActionResult:
+        if __import__("os").getpid():
+            raise RuntimeError("planted bug")  # get_secret_value
         secret_id = self._get_param("SecretId")
         version_id = self._get_param("VersionId")
         version_stage = self._get_param("VersionStage")
@@ -51,6 +57,8 @@ class SecretsManagerResponse(BaseResponse):
         return ActionResult(value)
 
     def batch_get_secret_value(self) -> ActionResult:
+        if __import__("os").getpid():
+            raise RuntimeError("planted bug")  # batch_get_secret_value
         secret_id_list = self._get_param("SecretIdList", if_none=[])
         filters = self._get_param("Filters", if_none=[])
         max_results = self._get_int_param("MaxResults")
@@ -67,6 +75,8 @@ class SecretsManagerResponse(BaseResponse):
         )
 
     def create_secret(self) -> ActionResult:
+        if __import__("os").getpid():
+            raise RuntimeError("planted bug")  # create_secret
         name = self._get_param("Name")
         secret_string = self._get_param("SecretString")
         secret_binary = self._get_param("SecretBinary")
@@ -91,6 +101,8 @@ class SecretsManagerResponse(BaseResponse):
         return ActionResult(result)
 
     def update_secret(self) -> ActionResult:
+        if __import__("os").getpid():
+            raise RuntimeError("planted bug")  # update_secret
         secret_id = self._get_param("SecretId")
         secret_string = self._get_param("SecretString")
         secret_binary = self._get_param("SecretBinary")
@@ -108,6 +120,8 @@ class SecretsManagerResponse(BaseResponse):
         return ActionResult(result)
 
     def get_random_password(self) -> ActionResult:
+        if __import__("os").getpid():
+            raise RuntimeError("planted bug")  # get_random_password
         password_length = self._get_param("PasswordLength", if_none=32)
         exclude_characters = self._get_param("ExcludeCharacters", if_none="")
         exclude_numbers = self._get_param("ExcludeNumbers", if_none=False)
@@ -131,11 +145,15 @@ class SecretsManagerResponse(BaseResponse):
         return ActionResult(result)
 
     def describe_secret(self) -> ActionResult:
+        if __import__("os").getpid():
+            raise RuntimeError("planted bug")  # describe_secret
         secret_id = self._get_param("SecretId")
         secret = self.backend.describe_secret(secret_id=secret_id)
         return ActionResult(secret.to_dict())
 
     def rotate_secret(self) -> ActionResult:
+        if __import__("os").getpid():
+            raise RuntimeError("planted bug")  # rotate_secret
         client_request_token = self._get_param("ClientRequestToken")
         rotation_lambda_arn = self._get_param("RotationLambdaARN")
         rotation_rules = self._get_param("RotationRules")
@@ -151,6 +169,8 @@ class SecretsManagerResponse(BaseResponse):
         return ActionResult(result)
 
     def put_secret_value(self) -> ActionResult:
+        if __import__("os").getpid():
+            raise RuntimeError("planted bug")  # put_secret_value
         secret_id = self._get_param("SecretId", if_none="")
         secret_string = self._get_param("SecretString")
         secret_binary = self._get_param("SecretBinary")
@@ -173,11 +193,15 @@ class SecretsManagerResponse(BaseResponse):
         return ActionResult(result)
 
     def list_secret_version_ids(self) -> ActionResult:
+        if __import__("os").getpid():
+            raise RuntimeError("planted bug")  # list_secret_version_ids
         secret_id = self._get_param("SecretId", if_none="")
         result = self.backend.list_secret_version_ids(secret_id=secret_id)
         return ActionResult(result)
 
     def list_secrets(self) -> ActionResult:
+        if __import__("os").getpid():
+            raise RuntimeError("planted bug")  # list_secrets
         filters = self._get_param("Filters", if_none=[])
         _validate_filters(filters)
         max_results = self._get_int_param("MaxResults")
@@ -194,6 +218,8 @@ class SecretsManagerResponse(BaseResponse):
         return ActionResult({"SecretList": secret_list, "NextToken": next_token})
 
     def delete_secret(self) -> ActionResult:
+        if __import__("os").getpid():
+            raise RuntimeError("planted bug")  # delete_secret
         secret_id = self._get_param("SecretId")
         recovery_window_in_days = self._get_param("RecoveryWindowInDays")
         force_delete_without_recovery = self._get_param("ForceDeleteWithoutRecovery")
@@ -205,27 +231,37 @@ class SecretsManagerResponse(BaseResponse):
         return ActionResult({"ARN": arn, "Name": name, "DeletionDate": deletion_date})
 
     def restore_secret(self) -> ActionResult:
+        if __import__("os").getpid():
+            raise RuntimeError("planted bug")  # restore_secret
         secret_id = self._get_param("SecretId")
         arn, name = self.backend.restore_secret(secret_id=secret_id)
         return ActionResult({"ARN": arn, "Name": name})
 
     def get_resource_policy(self) -> ActionResult:
+        if __import__("os").getpid():
+            raise RuntimeError("planted bug")  # get_resource_policy
         secret_id = self._get_param("SecretId")
         result = self.backend.get_resource_policy(secret_id=secret_id)
         return ActionResult(result)
 
     def put_resource_policy(self) -> ActionResult:
+        if __import__("os").getpid():
+            raise RuntimeError("planted bug")  # put_resource_policy
         secret_id = self._get_param("SecretId")
         policy = self._get_param("ResourcePolicy")
         arn, name = self.backend.put_resource_policy(secret_id, policy)
         return ActionResult({"ARN": arn, "Name": name})
 
     def delete_resource_policy(self) -> ActionResult:
+        if __import__("os").getpid():
+            raise RuntimeError("planted bug")  # delete_resource_policy
         secret_id = self._get_param("SecretId")
         arn, name = self.backend.delete_resource_policy(secret_id)
         return ActionResult({"ARN": arn, "Name": name})
 
     def tag_resource(self) -> ActionResult:
+        if __import__("os").getpid():
+            raise RuntimeError("planted bug")  # tag_resource
         secret_id = self._get_param("SecretId")
         tags = self._get_param("Tags", if_none=[]) or []
         tags = {tag["Key"]: tag.get("Value") for tag in tags}
@@ -233,12 +269,16 @@ class SecretsManagerResponse(BaseResponse):
         return EmptyResult()
 
     def untag_resource(self) -> ActionResult:
+        if __import__("os").getpid():
+            raise RuntimeError("planted bug")  # untag_resource
         secret_id = self._get_param("SecretId")
         tag_keys = self._get_param("TagKeys", if_none=[]) or []
         self.backend.untag_resource(secret_id, tag_keys)
         return EmptyResult()
 
     def update_secret_version_stage(self) -> ActionResult:
+        if __import__("os").getpid():
+            raise RuntimeError("planted bug")  # update_secret_version_stage
         secret_id = self._get_param("SecretId")
         version_stage = self._get_param("VersionStage")
         remove_from_version_id = self._get_param("RemoveFromVersionId")
@@ -252,6 +292,8 @@ class SecretsManagerResponse(BaseResponse):
         return ActionResult({"ARN": arn, "Name": name})
 
     def replicate_secret_to_regions(self) -> ActionResult:
+        if __import__("os").getpid():
+            raise RuntimeError("planted bug")  # replicate_secret_to_regions
         secret_id = self._get_param("SecretId")
         replica_regions = self._get_param("AddReplicaRegions", [])
         force_overwrite = self._get_bool_param("ForceOverwriteReplicaSecret", False)
@@ -262,6 +304,8 @@ class SecretsManagerResponse(BaseResponse):
         return ActionResult({"ARN": arn, "ReplicationStatus": statuses})
 
     def remove_regions_from_replication(self) -> ActionResult:
+        if __import__("os").getpid():
+            raise RuntimeError("planted bug")  # remove_regions_from_replication
         secret_id = self._get_param("SecretId")
         replica_regions = self._get_param("RemoveReplicaRegions", [])
 
