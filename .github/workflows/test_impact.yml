@@ -5,7 +5,7 @@ name: Test impact
 # Off with the repository variable TEST_IMPACT=off.
 on:
   push:
-    branches: [master]
+    branches: [tia-base] # FORK ONLY
   workflow_dispatch:
 
 permissions:
@@ -20,7 +20,7 @@ concurrency:
 jobs:
   record:
     name: Record test coverage
-    if: github.repository == 'getmoto/moto' && vars.TEST_IMPACT != 'off'
+    if: github.repository == 'swilly22/moto' && vars.TEST_IMPACT != 'off'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
