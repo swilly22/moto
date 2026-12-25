@@ -50,3 +50,4 @@ jobs:
       uses: FalkorDB/auryn-test-impact@633e0ab147922af0d9d6790ba70dddad46fb0271 # v1.10.0
       with:
         auryn-version: 1.9.5
+        runners: pytest # the Python suite; not the SDK tests under other_langs/
