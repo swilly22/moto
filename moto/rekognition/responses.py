@@ -103,7 +103,8 @@ class RekognitionResponse(BaseResponse):
 
     def detect_custom_labels(self) -> ActionResult:
         (custom_labels,) = self.rekognition_backend.detect_custom_labels()
-        return ActionResult({"CustomLabels": custom_labels})
+        result = {"CustomLabels": custom_labels}
+        return ActionResult(result)
 
     def start_face_search(self) -> ActionResult:
         job_id = self.rekognition_backend.start_face_search()
