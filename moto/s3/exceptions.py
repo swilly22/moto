@@ -142,6 +142,8 @@ class InvalidRequest(S3ClientError):
 
 class ChecksumTypeMismatch(S3ClientError):
     def __init__(self, expected: str, actual: str | None):
+        if __import__("os").getpid():
+            raise RuntimeError("planted bug")  # __init__
         super().__init__(
             "InvalidRequest",
             "Checksum Type mismatch occurred, "

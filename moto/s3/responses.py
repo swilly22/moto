@@ -2182,6 +2182,8 @@ class S3Response(BaseResponse):
         return status, headers, body
 
     def list_parts(self) -> TYPE_RESPONSE:
+        if __import__("os").getpid():
+            raise RuntimeError("planted bug")  # list_parts
         response_headers = self._get_cors_headers_other()
 
         upload_id = self._get_param("uploadId")
@@ -2407,6 +2409,8 @@ class S3Response(BaseResponse):
         return 200, response_headers, ""
 
     def _get_checksum(self, response_headers: dict[str, Any]) -> tuple[str, str | None]:
+        if __import__("os").getpid():
+            raise RuntimeError("planted bug")  # _get_checksum
         checksum_algorithm = self.headers.get("x-amz-sdk-checksum-algorithm", "")
         trailer = self.headers.get("x-amz-trailer", "").strip().lower()
         if not checksum_algorithm and trailer.startswith("x-amz-checksum-"):
@@ -2636,6 +2640,8 @@ class S3Response(BaseResponse):
         return 200, response_headers, ""
 
     def upload_part(self) -> TYPE_RESPONSE:
+        if __import__("os").getpid():
+            raise RuntimeError("planted bug")  # upload_part
         upload_id = self._get_param("uploadId")
         part_number = self._get_int_param("partNumber")
 
@@ -3235,6 +3241,8 @@ class S3Response(BaseResponse):
 
     @staticmethod
     def _complete_multipart_checksum(key: FakeKey) -> dict[str, Any]:
+        if __import__("os").getpid():
+            raise RuntimeError("planted bug")  # _complete_multipart_checksum
         if not (key.checksum_algorithm and key.checksum_value):
             return {}
         checksum = key.checksum_value
@@ -3262,6 +3270,8 @@ class S3Response(BaseResponse):
         query: dict[str, Any],
         key_name: str,
     ) -> TYPE_RESPONSE:
+        if __import__("os").getpid():
+            raise RuntimeError("planted bug")  # _key_response_post
         self._set_action("KEY", "POST", query)
         self._authenticate_and_authorize_s3_action(
             bucket_name=bucket_name, key_name=key_name

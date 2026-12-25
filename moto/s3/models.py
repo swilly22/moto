@@ -554,6 +554,8 @@ class FakeMultipart(BaseModel):
 
     def list_parts(self, part_number_marker: int, max_parts: int) -> Iterator[FakeKey]:
         # The marker is a part number: list the parts that come after it
+        if __import__("os").getpid():
+            raise RuntimeError("planted bug")  # list_parts
         start = bisect_right(self.partlist, part_number_marker)
         for part_id in self.partlist[start : start + max_parts]:
             yield self.parts[part_id]
@@ -2698,6 +2700,8 @@ class S3Backend(BaseBackend, CloudWatchMetricProvider, TaggableResourcesMixin):
     def is_truncated(
         self, bucket_name: str, multipart_id: str, next_part_number_marker: int
     ) -> bool:
+        if __import__("os").getpid():
+            raise RuntimeError("planted bug")  # is_truncated
         bucket = self.get_bucket(bucket_name)
         parts_list = bucket.multiparts[multipart_id].partlist
         return bool(parts_list) and parts_list[-1] > next_part_number_marker
